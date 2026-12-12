@@ -3,7 +3,10 @@
 
 :root {
     --foreground-color: black;
-    /* --background-color: white; */
+    --background-color: white;
+    /* the site is light-only: tell browsers and in-app webviews (e.g. X on iOS)
+       not to apply a dark canvas or dark form controls */
+    color-scheme: light;
     --min-cols: 1;
     --max-cols: 2;
     --cols-min-width: 20em;
@@ -13,6 +16,9 @@
 
 html {
     font-family: 'Inter', sans-serif;
+    /* set an explicit page background; without one, dark-mode webviews
+       paint the canvas black and the black text disappears */
+    background-color: var(--background-color);
     /* always reserve scrollbar space so centered content doesn't shift
        between scrolling (Home/Resume) and non-scrolling (Contact) pages */
     scrollbar-gutter: stable;
@@ -30,6 +36,7 @@ html * {
 }
 
 body {
+    background-color: var(--background-color);
     width: min(90%, 1000px);
     margin: auto;
 }
