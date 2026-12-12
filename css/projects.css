@@ -103,16 +103,28 @@
     flex: 1;
     text-align: center;
 }
-/* Phones: use the full width (see the matching rule in main.css), and let
-   the place/date and tech tags wrap onto a second line instead of running
-   past the edge of the card. */
+/* Phones: use the full width (see the matching rule in main.css), and
+   shrink the place/date and skill tags slightly so each project's banner
+   stays on one line, even on a 360px-wide phone. */
 @media (max-width: 640px) {
     .projects {
         width: 100%;
     }
 
     .project details .banner {
-        flex-wrap: wrap;
-        row-gap: 0.4em;
+        font-size: 0.9em;
+    }
+
+    .project details .banner .where,
+    .project details .banner .when {
+        margin-left: 0.2em;
+        margin-right: 0.2em;
+    }
+
+    .project details .with {
+        white-space: nowrap;
+        padding: 0.25em 0.4em;
+        margin-left: 0.1em;
+        margin-right: 0.1em;
     }
 }
