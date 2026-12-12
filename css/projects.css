@@ -103,3 +103,16 @@
     flex: 1;
     text-align: center;
 }
+/* Phones: use the full width (see the matching rule in main.css), and let
+   the place/date and tech tags wrap onto a second line instead of running
+   past the edge of the card. */
+@media (max-width: 640px) {
+    .projects {
+        width: 100%;
+    }
+
+    .project details .banner {
+        flex-wrap: wrap;
+        row-gap: 0.4em;
+    }
+}
