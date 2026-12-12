@@ -78,6 +78,10 @@
     font-size: 1em;
     display: flex;
     width: fit-content;
+    /* never break a place like "TREC Lab" or "Haymarket, VA" across two
+       lines; some phone browsers shrink these to their narrowest width */
+    white-space: nowrap;
+    flex-shrink: 0;
     font-weight: bold;
     font-style: italic;
     margin-left: 0.25em;
