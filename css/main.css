@@ -51,6 +51,12 @@ section {
     margin-bottom: 3em;
 }
 
+/* each About Me point is its own paragraph; keep the gap between them
+   small, about half a line, so they read as separate points */
+.about p {
+    margin: 0.5em 0;
+}
+
 header#titlebar {
     text-align: center;
     margin-bottom: 5%;
@@ -99,4 +105,20 @@ header#titlebar nav a[aria-current="page"] {
 
 footer {
     margin-top: 5%;
+}
+
+/* Phones: the desktop layout nests an 80%-wide section inside a 90%-wide body,
+   which leaves under three-quarters of a phone screen for text. Use a small
+   fixed gutter instead and let sections take the full width
+   (.projects is widened in projects.css, which loads after this file). */
+@media (max-width: 640px) {
+    body {
+        width: auto;
+        margin: 0 1rem;
+    }
+
+    .about {
+        width: 100%;
+        margin-bottom: 2em;
+    }
 }
