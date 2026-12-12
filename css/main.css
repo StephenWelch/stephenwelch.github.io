@@ -51,6 +51,12 @@ section {
     margin-bottom: 3em;
 }
 
+/* each About Me point is its own paragraph; keep the gap between them
+   small, about half a line, so they read as separate points */
+.about p {
+    margin: 0.5em 0;
+}
+
 header#titlebar {
     text-align: center;
     margin-bottom: 5%;
