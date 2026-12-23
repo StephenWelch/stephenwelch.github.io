@@ -9,7 +9,7 @@
     color-scheme: light;
     --min-cols: 1;
     --max-cols: 2;
-    --cols-min-width: 20em;
+    --cols-min-width: 23em; /* fits the longest place/date/tags row on one line */
     --grid-row-gap: 3em; /* must be large enough to not interfere w/ hover anim */
     --grid-column-gap: 1em;
 }
@@ -37,7 +37,8 @@ html * {
 
 body {
     background-color: var(--background-color);
-    width: min(90%, 1000px);
+    /* the one content column shared by every page; sections fill it */
+    width: min(90%, 800px);
     margin: auto;
 }
 
@@ -47,7 +48,6 @@ section {
 }
 
 .about {
-    width: 80%;
     margin-bottom: 3em;
 }
 
@@ -59,6 +59,7 @@ section {
 
 header#titlebar {
     text-align: center;
+    padding-top: 2.5rem;
     margin-bottom: 5%;
 }
 
@@ -107,18 +108,26 @@ footer {
     margin-top: 5%;
 }
 
-/* Phones: the desktop layout nests an 80%-wide section inside a 90%-wide body,
-   which leaves under three-quarters of a phone screen for text. Use a small
-   fixed gutter instead and let sections take the full width
-   (.projects is widened in projects.css, which loads after this file). */
+/* When the name and nav fit on one row, pin them to the column's edges so the
+   header lines up with the content below; otherwise they stack, centered. */
+@media (min-width: 900px) {
+    header#titlebar #titlebar_container {
+        justify-content: space-between;
+    }
+}
+
+/* Phones: use a small fixed gutter instead of a percentage width. */
 @media (max-width: 640px) {
     body {
         width: auto;
         margin: 0 1rem;
     }
 
+    header#titlebar {
+        padding-top: 1.25rem;
+    }
+
     .about {
-        width: 100%;
         margin-bottom: 2em;
     }
 }

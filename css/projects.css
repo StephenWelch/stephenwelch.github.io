@@ -1,6 +1,4 @@
 .projects {
-    width: 80%;
-
     /* see: https://stackoverflow.com/questions/52417889/setting-minimum-and-maximum-number-of-columns-using-css-grid */
     display: grid;
     gap: var(--grid-row-gap) var(--grid-column-gap);
@@ -107,14 +105,9 @@
     flex: 1;
     text-align: center;
 }
-/* Phones: use the full width (see the matching rule in main.css), and
-   shrink the place/date and skill tags slightly so each project's banner
+/* Phones: shrink the place/date and skill tags slightly so each project's banner
    stays on one line, even on a 360px-wide phone. */
 @media (max-width: 640px) {
-    .projects {
-        width: 100%;
-    }
-
     .project details .banner {
         font-size: 0.9em;
     }
